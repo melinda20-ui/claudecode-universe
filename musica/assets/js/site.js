@@ -103,7 +103,7 @@
         ${f.tag ? `<span class="tag pre">${esc(f.tag)}</span>` : f.lancada ? `<span class="tag ok">Disponível · ouvir agora</span>` : pre ? '<span class="tag pre">Pré-lançamento</span>' : '<span class="tag">Amor &amp; Ódio</span>'}
         <div class="links">${links || '<span class="em-breve">Links das plataformas em breve</span>'}</div></div></article>`;
   }
-  $$("[data-faixas]").forEach(el => {
+  const mostrarFaixas = () => $$("[data-faixas]").forEach(el => {
     const modo = el.dataset.faixas, ep = MK.ep.faixas.map((f, i) => ({ ...f, num: i + 1 }));
     const lista = modo === "disponiveis" ? [...(MK.ep.outras || []), ...ep.filter(f => f.lancada)]
       : modo === "pre" ? [...ep.filter(f => !f.lancada && f.presave), ...(MK.ep.outras || []).filter(f => !f.lancada && f.presave)]
@@ -111,6 +111,26 @@
       : ep.slice(0, +modo || 99);
     el.innerHTML = lista.map(f => faixaHTML(f, -1)).join("") || `<p class="intro" style="margin:0">${modo === "pre" ? "Nenhum pré-lançamento aberto agora." : "Nada por aqui ainda."}</p>`;
   });
+  mostrarFaixas();
+
+  /* Lançamentos do Spotify entram sozinhos (functions/api/musicas.js). Se não responder, fica a lista do config.js. */
+  const chave = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ - single$/, "").replace(/&/g, " e ").replace(/[^a-z0-9]+/g, " ").trim();
+  if ($$("[data-faixas], [data-discos]").length) fetch("/api/musicas").then(r => r.ok ? r.json() : Promise.reject()).then(({ musicas }) => {
+    const ep = MK.ep, vistas = new Set(), novas = [];
+    ep.outras = ep.outras || [];
+    musicas.forEach(m => {
+      const k = chave(m.titulo), link = /^https:\/\/open\.spotify\.com\//.test(m.spotify || "") ? m.spotify : "";
+      if (!k || !link || vistas.has(k)) return;
+      vistas.add(k);
+      const data = /^\d{4}-\d{2}-\d{2}$/.test(m.lancamento) ? m.lancamento.split("-").reverse().join("/") : "";
+      const f = [...ep.faixas, ...ep.outras].find(x => chave(x.titulo) === k);
+      if (f) { f.lancada = true; f.tag = ""; f.spotify = f.spotify || link; f.lancamento = f.lancamento || data; }
+      else novas.push({ titulo: m.titulo, capa: seguro(m.capa), lancada: true, lancamento: data, spotify: link });
+    });
+    ep.outras.unshift(...novas);
+    mostrarFaixas();
+    document.dispatchEvent(new Event("mk:musicas"));
+  }).catch(() => {});
 
   /* ---------- Vídeos (carrega o YouTube só ao tocar: mais rápido e privado) ---------- */
   function videoHTML(v) {

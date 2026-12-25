@@ -14,7 +14,8 @@
   if (interna) interna.dataset.palco = "interna"; else if (ensaio) ensaio.dataset.palco = "gemas";
 
   /* ---------- Discos em 3D (página inicial) ---------- */
-  $$("[data-discos]").forEach(el => {
+  const montarDiscos = () => $$("[data-discos]").forEach(velho => {
+    const el = velho.cloneNode(false); velho.replaceWith(el);
     const ep = (window.MK || {}).ep; if (!ep) return;
     const lista = [...(ep.outras || []), ...ep.faixas.filter(f => f.lancada)];
     if (!lista.length) return;
@@ -54,6 +55,8 @@
     palco.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); ir(atual + d); discos[atual].focus({ preventScroll: true }); } });
     ir(0);
   });
+  montarDiscos();
+  document.addEventListener("mk:musicas", montarDiscos);
 
   /* ---------- Ingresso: vira e mostra o QR Code ---------- */
   $$("[data-bilhete]").forEach(b => {
