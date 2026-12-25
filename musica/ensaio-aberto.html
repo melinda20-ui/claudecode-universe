@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ensaio aberto · 25/02 — Mila Kadosh</title>
+<meta name="description" content="Ensaio aberto de Mila Kadosh: 25/02/2027, 19h às 22h, Red Star Studios — Estúdio 1. Só 40 lugares.">
+<meta name="theme-color" content="#07050a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mila Kadosh">
+<meta property="og:title" content="Ensaio aberto · 25/02 — Mila Kadosh">
+<meta property="og:description" content="Ensaio aberto de Mila Kadosh: 25/02/2027, 19h às 22h, Red Star Studios — Estúdio 1. Só 40 lugares.">
+<meta property="og:url" content="https://milakadosh.online/ensaio-aberto.html">
+<meta property="og:image" content="https://milakadosh.online/assets/img/og-mila-kadosh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261225a">
+<link rel="stylesheet" href="assets/css/palco.css?v=20261225a">
+</head>
+<body data-pagina="ingressos">
+<!-- Barra fixa de música (igual à do blog): autoplay no silencioso + aviso pra aumentar o volume -->
+<style>
+.playerbar{position:sticky;top:0;z-index:60;background:#241016;color:#f3e2d8;font-family:Arial,sans-serif;box-shadow:0 4px 18px rgba(36,16,22,.25)}
+.playerbar .inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:6px 16px;min-height:58px}
+.playerbar iframe{width:82px;height:46px;border:0;border-radius:8px;flex:none;background:#000}
+.playerbar .txt{flex:1;min-width:0;line-height:1.3}.playerbar .txt b{color:#fff;display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playerbar .txt span{font-size:13px;color:#e8cfc2}
+.playerbar button{background:#d4af37;color:#241016;border:0;border-radius:999px;padding:10px 16px;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;cursor:pointer;flex:none;min-height:44px}
+@media(max-width:520px){.playerbar .txt span{display:none}.playerbar button{padding:10px 12px}}
+</style>
+<div class="playerbar" role="region" aria-label="Player de música da Mila Kadosh"><div class="inner">
+<iframe id="playerFrame" title="Amor e Ódio — Mila Kadosh (tocando no silencioso)" src="https://www.youtube-nocookie.com/embed/RzjKW1EdvxA?autoplay=1&mute=1&loop=1&playlist=RzjKW1EdvxA&playsinline=1&enablejsapi=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<div class="txt"><b>▶ Amor e Ódio — Mila Kadosh</b><span>Tocando no silencioso · lançamento 21/12 · aumente o volume pra ouvir</span></div>
+<button type="button" id="playerSom">🔊 Aumente o volume</button>
+</div></div>
+<script>
+(function(){var b=document.getElementById('playerSom'),f=document.getElementById('playerFrame');if(!b||!f)return;
+var som=false;b.addEventListener('click',function(){som=!som;
+f.contentWindow.postMessage(JSON.stringify({event:'command',func:som?'unMute':'mute',args:[]}),'*');
+if(som)f.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}),'*');
+f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');
+b.textContent=som?'🔇 Silenciar':'🔊 Aumente o volume';});})();
+</script>
+<div id="topo"></div>
+<main>
+
+  <!-- 1. HERO -->
+  <section class="ea-hero">
+    <div class="wrap">
+      <div class="ea-hero-texto">
+        <div class="selo">Mila Kadosh · A Vida é um Baile de Máscaras</div>
+        <h1 class="ea-titulo">Ensaio<br><em>aberto</em></h1>
+        <div class="ea-data">
+          <div class="ea-data-dia"><b>25</b><span>fev<br>2027</span></div>
+          <div class="ea-data-info"><span data-ea="data_texto"></span><strong data-ea="horario"></strong><span data-ea="local"></span></div>
+        </div>
+        <p class="ea-alerta"><span class="ea-ponto" aria-hidden="true"></span> <b data-vagas="frase"></b></p>
+        <p class="ea-a-partir">Ingressos <strong data-a-partir></strong></p>
+        <div class="acoes">
+          <a class="btn btn-red ea-btn-grande" href="#ingresso">Garantir meu lugar</a>
+          <a class="btn btn-line" data-ea-whats target="_blank" rel="noopener">Dúvidas no WhatsApp</a>
+        </div>
+        <div class="ea-contagem" id="contagem" aria-label="Tempo até o ensaio aberto">
+          <div><b data-c="d">--</b><span>dias</span></div>
+          <div><b data-c="h">--</b><span>horas</span></div>
+          <div><b data-c="m">--</b><span>min</span></div>
+          <div><b data-c="s">--</b><span>seg</span></div>
+        </div>
+      </div>
+      <!-- Vídeo no lugar da foto do vestido prata (03/12/2026): clipe GPS do Amor, post do Instagram DdpLHEXvJGz -->
+      <div class="hero-foto ea-foto ea-video">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/img/ensaio-gps-do-amor-capa.jpg" width="720" height="1280"
+               aria-label="Clipe de GPS do Amor, de Mila Kadosh">
+          <source src="assets/video/ensaio-gps-do-amor.mp4?v=20261203p" type="video/mp4">
+        </video>
+        <button type="button" class="ea-som" aria-pressed="false">🔊 Ativar som</button>
+      </div>
+      <script>
+        (function () {
+          var box = document.currentScript.previousElementSibling, v = box.querySelector("video"), b = box.querySelector(".ea-som");
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+          b.addEventListener("click", function () {
+            v.muted = !v.muted; if (!v.muted) { v.play(); }
+            b.textContent = v.muted ? "🔊 Ativar som" : "🔇 Tirar som"; b.setAttribute("aria-pressed", String(!v.muted));
+          });
+        })();
+      </script>
+    </div>
+  </section>
+
+  <!-- 2. INFORMAÇÕES DO EVENTO -->
+  <section class="ea-faixa-info" aria-label="Informações do evento">
+    <div class="wrap ea-info">
+      <div><span>Data</span><b>25/02/2027</b></div>
+      <div><span>Horário</span><b data-ea="horario"></b></div>
+      <div><span>Local</span><b data-ea="local"></b></div>
+      <div><span>Duração</span><b data-ea="duracao"></b></div>
+      <div><span>Capacidade</span><b>até <i data-ea="capacidade"></i> pessoas</b></div>
+      <div class="ea-info-destaque"><span>Disponíveis</span><b><i data-vagas="disponiveis"></i> lugares <small>(<i data-vagas="reservados"></i> já reservados)</small></b></div>
+    </div>
+  </section>
+
+  <!-- 3. VÍDEO PROMOCIONAL -->
+  <section class="bloco" id="video">
+    <div class="wrap ea-video-wrap">
+      <div class="selo">Assista</div>
+      <h2 class="titulo">Um gostinho do <em>baile</em></h2>
+      <div class="ea-video" id="ea-video">
+        <video src="assets/video/teaser-baile.mp4?v=20261220" poster="assets/img/teaser-baile-capa.jpg" controls playsinline muted autoplay loop preload="metadata" aria-label="Vídeo promocional do baile — teaser do show da Mila Kadosh, 25 de fevereiro de 2027" style="display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#000"></video>
+        <p style="margin-top:12px;color:var(--muted);font-size:14px">Ligue o som: a trilha é “Amor e Ódio”, faixa do show.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. O ESPETÁCULO -->
+  <section class="bloco escuro">
+    <div class="wrap grade g2" style="gap:44px;align-items:center">
+      <div>
+        <div class="selo">O espetáculo</div>
+        <h2 class="titulo">A vida é um <em>baile de máscaras</em></h2>
+        <p class="intro" style="margin-bottom:22px">O ensaio aberto é a chance de ver de perto o espetáculo de Mila Kadosh ganhando forma, a poucos metros do palco. A história do EP Amor &amp; Ódio, de idas e voltas entre sentimentos opostos, contada ao vivo.</p>
+        <h3 class="ea-sub">No palco</h3>
+        <ul class="lista-check" data-formacao></ul>
+      </div>
+      <div class="ea-capas" aria-hidden="true" id="ea-capas"></div>
+    </div>
+  </section>
+
+  <!-- 5. VAGAS LIMITADAS -->
+  <section class="bloco">
+    <div class="wrap ea-vagas">
+      <div>
+        <div class="selo">Vagas limitadas</div>
+        <h2 class="titulo">Restam <em data-vagas="disponiveis"></em> lugares</h2>
+        <p class="ea-destaque-vagas" data-vagas="frase"></p>
+        <p class="intro">É um estúdio, não uma arena: no total, são só <span data-ea="capacidade"></span> lugares. O público é pequeno de propósito: cada pessoa vê o espetáculo de pertinho. Quando os lugares acabarem, a venda fecha.</p>
+        <a class="btn btn-red" href="#ingresso">Quero o meu lugar</a>
+      </div>
+      <div>
+        <div class="ea-plateia" id="ea-plateia" role="img"></div>
+        <div class="ea-legenda"><span><i class="res"></i><b data-vagas="reservados"></b> reservados</span><span><i></i><b data-vagas="disponiveis"></b> disponíveis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INGRESSO -->
+  <section class="bloco escuro" id="ingresso">
+    <div class="wrap">
+      <div class="ea-ingresso">
+        <div class="ea-ingresso-topo">
+          <span class="tag red">Ingresso</span>
+          <h2>Ensaio aberto · Mila Kadosh</h2>
+          <p><span data-ea="data_texto"></span> · <span data-ea="horario"></span><br><span data-ea="local"></span></p>
+        </div>
+        <div class="ea-ingresso-corpo">
+          <ul class="lista-check">
+            <li>Entrada para o ensaio aberto (<span data-ea="duracao"></span>)</li>
+            <li>Lugar garantido em um público de até <span data-ea="capacidade"></span> pessoas (restam <b data-vagas="disponiveis"></b>)</li>
+            <li>Mila Kadosh, 2 dançarinas e baterista ao vivo</li>
+          </ul>
+          <div class="ea-lotes" id="ea-lotes"></div>
+          <p class="ea-aviso" id="ea-aviso" role="status" hidden></p>
+          <div class="acoes">
+            <a class="btn btn-line" data-ea-whats target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a>
+          </div>
+          <p class="ea-seguro">Quando o lote acaba, o preço sobe para o próximo. <span data-vagas="frase"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FECHAMENTO -->
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cta-faixa">
+        <div><h2>Te vejo no baile</h2><p>25/02, 19h · Red Star Studios — Estúdio 1 · <span data-vagas="frase"></span> Ingressos <span data-a-partir></span>.</p></div>
+        <a class="btn btn-red" href="#ingresso">Garantir meu lugar</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="rodape"></div>
+<script src="assets/js/config.js?v=20261225a"></script>
+<script src="assets/js/site.js?v=20261225a"></script>
+<script src="assets/js/flutuantes.js?v=20261203q"></script>
+<script src="assets/js/movimento.js?v=20261225a"></script>
+<script type="module" src="assets/js/palco3d.js?v=20261225a"></script>
+<script>
+/* Página de vendas do ensaio aberto: tudo vem de MK.ensaio (config.js). */
+(function () {
+  const E = MK.ensaio, esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const seguro = u => /^https:\/\//i.test(u || "") ? u : "";
+
+  document.querySelectorAll("[data-ea]").forEach(el => { el.textContent = E[el.dataset.ea]; });
+  if (E.endereco) document.querySelectorAll('[data-ea="local"]').forEach(el => el.textContent = E.local + " · " + E.endereco);
+
+  /* WhatsApp para dúvidas, com a mensagem pronta */
+  const w = (MK.contato.whatsapp || "").replace(/\D/g, "");
+  const msg = "Olá! Tenho uma dúvida sobre o Ensaio aberto da Mila Kadosh (25/02, 19h, Red Star Studios).";
+  document.querySelectorAll("[data-ea-whats]").forEach(a => {
+    if (w) a.href = "https://wa.me/" + w + "?text=" + encodeURIComponent(msg); else a.remove();
+  });
+
+  /* Lotes: um cartão e um botão por lote. Link vem de linkLote1/2/3 no config.js.
+     Sem link = "Pagamento em breve" (botão desativado, não leva a lugar nenhum). */
+  const L = window.MK_LOTES, aviso = document.getElementById("ea-aviso");
+  document.getElementById("ea-lotes").innerHTML = L.lista.map(l => {
+    const situacao = l.encerrado ? ["", "Esgotado"] : l.atual ? ["ok", "Lote atual"] : ["", "Próximo lote"];
+    let botao;
+    if (l.encerrado) botao = `<span class="btn btn-line ea-lote-btn" aria-disabled="true">Esgotado</span>`;
+    else if (l.url && l.atual) botao = `<a class="btn btn-red ea-lote-btn" href="${esc(l.url)}" target="_blank" rel="noopener">Comprar · ${esc(l.valor)}</a>`;
+    else if (l.url) botao = `<span class="btn btn-line ea-lote-btn" aria-disabled="true">Abre depois do ${esc(L.lista[l.n - 2] ? L.lista[l.n - 2].nome : "lote anterior")}</span>`;
+    else botao = `<button class="btn ${l.atual ? "btn-red" : "btn-line"} ea-lote-btn ea-em-breve" type="button" data-lote="${l.n}">Pagamento em breve</button>`;
+    return `<article class="ea-lote${l.atual ? " atual" : ""}${l.encerrado ? " encerrado" : ""}">
+      <div class="ea-lote-topo"><h3>${esc(l.nome)}</h3><span class="tag ${situacao[0]}">${situacao[1]}</span></div>
+      <b class="ea-lote-preco">${esc(l.valor)}</b>
+      <p>${esc(l.quantidade)} ingressos</p>
+      ${botao}</article>`;
+  }).join("");
+  document.querySelectorAll(".ea-em-breve").forEach(b => b.addEventListener("click", () => {
+    aviso.hidden = false;
+    aviso.textContent = "O pagamento online do " + L.lista[b.dataset.lote - 1].nome + " abre em breve. Enquanto isso, tire suas dúvidas pelo WhatsApp.";
+  }));
+
+  /* Vídeo promocional: teaser do baile embutido direto no HTML (assets/video/teaser-baile.mp4) */
+
+  /* Capas do EP (decoração) */
+  document.getElementById("ea-capas").innerHTML = MK.ep.faixas.slice(0, 6)
+    .map(f => `<div style="background-image:url('${esc(/^(https?:|assets\/)/.test(f.capa) ? f.capa : MK.img + f.capa)}')"></div>`).join("");
+
+  /* Plateia: um ponto por lugar. Primeiro os reservados (apagados), depois os disponíveis (vermelhos). */
+  const V = window.MK_VAGAS, pl = document.getElementById("ea-plateia");
+  pl.innerHTML = Array.from({ length: V.total }, (_, i) => i < V.reservados ? '<i class="res" title="Reservado"></i>' : '<i title="Disponível"></i>').join("") +
+    `<div class="ea-palco">Palco</div>`;
+  pl.setAttribute("aria-label", `Plateia com ${V.total} lugares: ${V.reservados} reservados e ${V.disponiveis} disponíveis`);
+
+  /* Contagem regressiva até 25/02, 19h (horário de Brasília) */
+  const alvo = new Date(`${E.data}T${E.inicio}:00-03:00`).getTime(), c = document.getElementById("contagem");
+  const dois = n => String(n).padStart(2, "0");
+  function tic() {
+    const s = Math.max(0, Math.floor((alvo - Date.now()) / 1000));
+    if (s === 0) { c.innerHTML = "<p class='ea-agora'>É hoje!</p>"; return; }
+    c.querySelector('[data-c="d"]').textContent = Math.floor(s / 86400);
+    c.querySelector('[data-c="h"]').textContent = dois(Math.floor(s % 86400 / 3600));
+    c.querySelector('[data-c="m"]').textContent = dois(Math.floor(s % 3600 / 60));
+    c.querySelector('[data-c="s"]').textContent = dois(s % 60);
+    setTimeout(tic, 1000);
+  }
+  tic();
+})();
+</script>
+</body>
+</html>

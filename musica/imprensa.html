@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fotos e imprensa — Mila Kadosh</title>
+<meta name="description" content="Fotos oficiais, textos e materiais de imprensa de Mila Kadosh.">
+<meta name="theme-color" content="#07050a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mila Kadosh">
+<meta property="og:title" content="Fotos e imprensa — Mila Kadosh">
+<meta property="og:description" content="Fotos oficiais, textos e materiais de imprensa de Mila Kadosh.">
+<meta property="og:url" content="https://milakadosh.online/imprensa.html">
+<meta property="og:image" content="https://milakadosh.online/assets/img/og-mila-kadosh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261225a">
+<link rel="stylesheet" href="assets/css/palco.css?v=20261225a">
+</head>
+<body data-pagina="imprensa">
+<div id="topo"></div>
+<main>
+  <section class="pagina-topo">
+    <div class="wrap">
+      <div class="selo">Press kit</div>
+      <h1 class="titulo">Fotos e <em>imprensa</em></h1>
+      <p class="intro">Material oficial para jornalistas, produtores e contratantes. Use com o crédito "Divulgação / Mila Kadosh".</p>
+    </div>
+  </section>
+
+  <section class="bloco" style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="titulo" style="font-size:clamp(30px,5vw,48px)">Materiais para <em>contratantes</em></h2>
+      <p class="intro" style="margin-bottom:24px">O que já está disponível e o que está em produção. Precisa de algo agora? Fale com a produção.</p>
+      <div class="grade g3" data-materiais></div>
+    </div>
+  </section>
+
+  <section class="bloco" style="padding-top:30px">
+    <div class="wrap">
+      <h2 class="titulo" style="font-size:clamp(30px,5vw,48px)">Fotos <em>oficiais</em></h2>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+
+  <section class="bloco escuro">
+    <div class="wrap grade g2" style="gap:30px">
+      <div class="card">
+        <span class="tag red">Release curto</span>
+        <p style="margin-top:14px;color:#e6dde9" data-bio-curta></p>
+        <div class="acoes" style="margin-top:16px"><button class="btn btn-line btn-sm" type="button" data-copiar-texto="curto">Copiar texto</button></div>
+      </div>
+      <div class="card">
+        <span class="tag red">Release completo</span>
+        <div style="margin-top:14px;color:#e6dde9" data-bio-longa></div>
+        <div class="acoes" style="margin-top:16px"><button class="btn btn-line btn-sm" type="button" data-copiar-texto="longo">Copiar texto</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap grade g2" style="gap:30px;align-items:start">
+      <div>
+        <div class="selo">Ficha técnica</div>
+        <h2 class="titulo" style="font-size:clamp(30px,5vw,48px)">Em <em>resumo</em></h2>
+        <ul class="lista-check">
+          <li>Gêneros: pop, eletropop e pop rock</li>
+          <li>Trabalho atual: EP <b>Amor &amp; Ódio</b> (9 faixas)</li>
+          <li>Espetáculo: <b>A Vida é um Baile de Máscaras</b></li>
+          <li>Base: São Paulo · SP</li>
+          <li>Contratação: mediante solicitação de orçamento</li>
+        </ul>
+        <h3 style="margin-top:26px">Formação do espetáculo</h3>
+        <ul class="lista-check" data-formacao></ul>
+      </div>
+      <div class="card">
+        <h3>Imprensa e entrevistas</h3>
+        <p style="margin-bottom:16px">Pedidos de entrevista, fotos em alta e materiais técnicos: fale com a produção.</p>
+        <div class="acoes" data-contato></div>
+        <div class="acoes" style="margin-top:12px"><a class="btn btn-line" href="contato.html">Formulário de contato</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="rodape"></div>
+<script src="assets/js/config.js?v=20261225a"></script>
+<script src="assets/js/site.js?v=20261225a"></script>
+<script src="assets/js/flutuantes.js?v=20261203q"></script>
+<script src="assets/js/movimento.js?v=20261225a"></script>
+<script type="module" src="assets/js/palco3d.js?v=20261225a"></script>
+<script>
+/* Galeria do press kit e botões "copiar texto" (só nesta página). */
+(function () {
+  const F = MK.artista.fotos;
+  const itens = [
+    { k: "principal", leg: "Retrato oficial" },
+    { k: "palco", leg: "Arte do espetáculo" },
+    { k: "coracao", leg: "Universo Amor & Ódio" },
+    { k: "mascara", leg: "A máscara" }
+  ].concat(MK.ep.faixas.slice(0, 4).map(f => ({ src: f.capa, leg: "Capa · " + f.titulo })));
+  const g = document.getElementById("galeria");
+  g.innerHTML = itens.map(it => {
+    // Kit de imprensa: sempre o arquivo original em alta. As cópias leves (assets/img/leve/*.webp)
+    // apontam de volta para o PNG original da pasta de uploads.
+    let p = it.src || F[it.k] || "";
+    const m = p.match(/^assets\/img\/leve\/((mask|cover)-.+)\.webp$/);
+    if (m) p = (m[2] === "mask" ? "mascara/" : "capas/") + m[1] + ".png";
+    const url = /^(https?:|assets\/)/.test(p) ? p : MK.img + p;
+    const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    return `<figure><img src="${e(url)}" alt="${e(it.leg)}" loading="lazy"${it.k === "principal" || it.k === "mascara" ? ' style="object-fit:contain"' : ""}>
+      <figcaption>${e(it.leg)}<a href="${e(url)}" target="_blank" rel="noopener">Abrir em alta</a></figcaption></figure>`;
+  }).join("");
+  document.querySelectorAll("[data-copiar-texto]").forEach(b => b.addEventListener("click", () => {
+    const t = b.dataset.copiarTexto === "curto" ? MK.artista.bio_curta : MK.artista.bio_longa.join("\n\n");
+    const ok = () => { b.textContent = "Copiado ✓"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, () => {});
+  }));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Mila Kadosh — Portfólio UGC</title>
+<meta name="description" content="Portfólio UGC da Mila Kadosh: fotos de looks e cabelos, beleza, arrume-se comigo, rotina, comprinhas, humor e vlog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfcfa; --soft:#f4efe8; --ink:#1c1714; --muted:#6f6259;
+  --red:#b30d28; --red-dark:#8c0a20; --line:#e5ddd2; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.65rem,3.6vw,2.3rem);font-weight:800}
+.serif{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;letter-spacing:0}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.topbar{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;gap:18px;padding-block:14px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+.brand span{color:var(--red)}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);padding:9px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.topbar nav a:hover,.topbar nav a:focus-visible{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.97rem;border:1.5px solid var(--ink)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--soft)}
+.topbar .btn{min-height:42px;padding:9px 18px;font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding:56px 0 60px}
+.hero h1{font-size:clamp(2.7rem,6.5vw,4.4rem);font-weight:900}
+.hero h1 .serif{color:var(--red);font-size:1.04em}
+.role{font-size:clamp(1.05rem,2.4vw,1.28rem);font-weight:700;margin:18px 0 12px;max-width:30rem}
+.lede{color:var(--muted);max-width:33rem;margin:0 0 22px;font-size:1.02rem}
+.niches{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.niches li{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:999px;font-size:.87rem;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-media{justify-self:end;width:min(420px,100%)}
+.feature{display:block;text-decoration:none;border-radius:22px;overflow:hidden;position:relative;background:#000;box-shadow:0 18px 44px rgba(28,23,20,.18)}
+.feature img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%}
+.feature .badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.feature .play{position:absolute;inset:0;display:grid;place-items:center}
+.feature .play i{width:66px;height:66px;border-radius:50%;background:rgba(179,13,40,.94);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1.15rem;padding-left:4px}
+.feature-cap{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;font-size:.88rem;color:var(--muted)}
+.feature-cap b{color:var(--ink)}
+section{padding:52px 0 8px;scroll-margin-top:76px}
+.sec-head{max-width:44rem;margin-bottom:26px}
+.sec-sub{color:var(--muted);margin:10px 0 0;font-size:1rem}
+.band{background:var(--soft);border-block:1px solid var(--line);margin-top:52px;padding-bottom:52px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.vcard{text-decoration:none;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.vcard:hover{border-color:#cfc2b0}
+.thumb{position:relative;background:#111}
+.thumb img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+.grid.two .thumb img{aspect-ratio:16/10}
+.thumb .play{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:rgba(179,13,40,.94);color:#fff;display:grid;place-items:center;font-size:.78rem;padding-left:3px}
+.thumb .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--ink);font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.thumb .tag.red{background:var(--red);color:#fff}
+.vbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vbody h3{font-size:1.02rem;font-weight:700;line-height:1.35}
+.vbody p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.plat{font-size:.8rem;font-weight:700;color:var(--red);margin-top:6px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-flow:dense}
+.gitem{position:relative;display:block;border-radius:var(--radius);overflow:hidden;background:#111;text-decoration:none;aspect-ratio:4/5}
+.gitem figure{margin:0;height:100%}
+.gitem img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.gitem.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gitem.wide{grid-column:span 2;aspect-ratio:8/5}
+
+.gitem figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-size:.82rem;font-weight:700;background:linear-gradient(transparent,rgba(20,12,10,.72))}
+.gitem:hover img{opacity:.94}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.fmt{padding:20px 22px 20px 0;border-bottom:1px solid var(--line)}
+.fmt b{display:block;font-size:1.02rem;margin-bottom:4px}
+.fmt span{color:var(--muted);font-size:.92rem}
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pack{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.pack b{display:block;font-size:1rem;margin-bottom:6px}
+.pack .price{font-size:1.55rem;font-weight:900;letter-spacing:-.02em}
+.pack .price small{font-size:.8rem;font-weight:600;color:var(--muted);display:block;letter-spacing:0}
+.pack span{color:var(--muted);font-size:.9rem}
+.pack.hot{border-color:var(--red)}
+.pack.hot b{color:var(--red)}
+.packs-note{color:var(--muted);margin:16px 0 0;font-size:.95rem}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.about img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;width:100%}
+.about p{color:var(--muted);margin:12px 0 0;max-width:34rem}
+.about p b{color:var(--ink)}
+.contact{margin:60px 0 0;background:var(--ink);color:#fdfcfa;border-radius:26px;padding:52px 32px;text-align:center}
+.contact .kicker{color:#f0a3b0}
+.contact h2{font-size:clamp(1.9rem,4.5vw,2.7rem)}
+.contact p{color:#cfc4b8;max-width:32rem;margin:14px auto 26px}
+.contact .cta-row{justify-content:center}
+.contact .btn-line{border-color:#fdfcfa;color:#fdfcfa}
+.contact .btn-line:hover{background:rgba(253,252,250,.12)}
+footer{padding:30px 0 42px;color:var(--muted);font-size:.87rem;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+footer a{font-weight:700;color:var(--ink);text-decoration:none}
+@media(max-width:880px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:38px}
+  .hero-media{justify-self:start}
+  .grid,.formats{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gitem.big{grid-column:span 2;grid-row:span 1;aspect-ratio:4/5}
+  .packs{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr;gap:26px}
+  .about img{max-width:420px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .topbar{position:static}
+  section{scroll-margin-top:10px}
+  .grid,.grid.two,.formats,.packs{grid-template-columns:1fr}
+  .thumb img{aspect-ratio:4/3}
+  .btn{flex:1}
+  .topbar .btn{flex:none}
+  .contact{padding:40px 22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#topo">Mila Kadosh <span>· UGC</span></a>
+  <nav aria-label="Seções do portfólio">
+    <a href="#fotos">Fotos</a>
+    <a href="#beleza">Beleza</a>
+    <a href="#salao">Salão</a>
+    <a href="#arrume">Arrume-se comigo</a>
+    <a href="#casa">Casa</a>
+    <a href="#humor">Humor</a>
+    <a href="#rotina">Rotina</a>
+    <a href="#pacotes">Pacotes</a>
+  </nav>
+  <a class="btn btn-red" href="https://www.instagram.com/milakadosh_music/" target="_blank" rel="noopener">Chamar no Instagram</a>
+</div></header>
+
+<main class="wrap" id="topo">
+
+<div class="hero">
+  <div>
+    <p class="kicker">Portfólio UGC · Creator e cantora · São Paulo</p>
+    <h1>Oi, eu sou a <span class="serif">Mila Kadosh</span></h1>
+    <p class="role">Gravo vídeos que parecem conversa com uma amiga — e funcionam como recomendação.</p>
+    <p class="lede">Sou cantora pop rock e criadora de conteúdo. Meu cabelo vermelho é minha assinatura: a audiência me reconhece no primeiro segundo do vídeo. Aqui você vê só os meus trabalhos em formato UGC — beleza, salão, arrume-se comigo, casa, humor e rotina.</p>
+    <ul class="niches">
+      <li>Beleza &amp; cabelo</li><li>Salão de beleza</li><li>Arrume-se comigo</li>
+      <li>Casa &amp; comprinhas</li><li>Humor leve</li><li>Rotina &amp; vlog</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-red" href="#destaques">Ver os vídeos</a>
+      <a class="btn btn-line" href="https://milakadosh.online" target="_blank" rel="noopener">milakadosh.online</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <a class="feature" href="https://www.instagram.com/reel/Dg9DdBGTp4T/" target="_blank" rel="noopener" aria-label="Assistir ao vídeo em destaque no Instagram">
+      <img src="/img/01.webp" alt="Mila Kadosh gravando um vídeo de beleza, com um frasco de óleo capilar Elseve à frente e o microfone ao lado">
+      <span class="badge">Vídeo em destaque</span>
+      <span class="play"><i>▶</i></span>
+    </a>
+    <p class="feature-cap"><span><b>L'Oréal Paris Elseve</b> · #Recebido</span><span>Instagram</span></p>
+  </div>
+</div>
+
+<section id="fotos">
+  <div class="sec-head">
+    <p class="kicker">Fotos</p>
+    <h2>Looks &amp; cabelos</h2>
+    <p class="sec-sub">Ruivo, cobre cacheado, rosa e os outros cabelos que já passaram pelo meu feed — pra foto de produto, roupa e beleza, é só bater o olho.</p>
+  </div>
+  <div class="gallery">
+    <a class="gitem big" href="https://www.instagram.com/p/DZdeqXnD4VA/" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="/img/02.webp" alt="Retrato da Mila de cabelo cobre cacheado e batom vinho"><figcaption>Cobre cacheado · beleza</figcaption></figure></a>
+    <a class="gitem" href="https://www.instagram.com/p/DaLc2U6kQeM/" target="_blank" rel="noopener"><figure style="margin:0"><img src="/img/03.webp" alt="Mila de cabelo vermelho longo, blusa amarela e calça clara, em look completo"><figcaption>Vermelho · look completo</figcaption></figure></a>
+    <a class="gitem" href="https://www.instagram.com/p/DZ_MoqrDUin/" target="_blank" rel="noopener"><figure style="margin:0"><img src="/img/04.webp" alt="Mila em look completo preto e amarelo, de cabelo castanho avermelhado"><figcaption>Look completo · roupa</figcaption></figure></a>
+    <a class="gitem wide" href="https://www.instagram.com/reel/DdcOyRezxHo/" target="_blank" rel="noopener"><figure style="margin:0"><img src="/img/05.webp" alt="Mila de cabelo avermelhado, maquiagem marcante e casaco felpudo cinza"><figcaption>Ruivo · maquiagem</figcaption></figure></a>
+    <a class="gitem wide" href="https://www.instagram.com/reel/DdbjWNDPUL1/" target="_blank" rel="noopener"><figure style="margin:0"><img src="/img/06.webp" alt="Mila sorrindo, de cabelo rosa cacheado"><figcaption>Rosa cacheado · natural</figcaption></figure></a>
+    <a class="gitem" href="https://www.instagram.com/reel/DdDX-TIPw7A/" target="_blank" rel="noopener"><figure style="margin:0"><img src="/img/07.webp" alt="Mila na academia, de camiseta rosa e cabelo ruivo preso"><figcaption>Academia · rotina</figcaption></figure></a>
+    <a class="gitem" href="https://www.instagram.com/reel/Dg9DdBGTp4T/" target="_blank" rel="noopener"><figure style="margin:0"><img src="/img/08.webp" alt="Mila com um frasco de óleo capilar Elseve à frente, em foto de produto"><figcaption>Produto · beleza</figcaption></figure></a>
+  </div>
+</section>
+
+<section id="destaques">
+  <div class="sec-head">
+    <p class="kicker">Comece por aqui</p>
+    <h2>Três vídeos, três formatos</h2>
+    <p class="sec-sub">Se você só tiver um minuto, é aqui que me conhece: produto na rotina, arrume-se comigo e vlog.</p>
+  </div>
+  <div class="grid">
+    <a class="vcard" href="https://www.instagram.com/reel/Dg7psiwvJzf/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/09.webp" alt="Mão da Mila segurando o frasco do Óleo Extraordinário Elseve"><span class="tag red">L'Oréal Paris · #Recebido</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Meu ritual de verão pra cabelo leve, brilhante e sem frizz</h3><p>Ritual de cabelo em formato review, com o produto dentro da rotina real.</p><span class="plat">Instagram · @milakadosh_music</span></div>
+    </a>
+    <a class="vcard" href="https://www.instagram.com/reel/DdbjWNDPUL1/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/10.webp" alt="Mila sorrindo para a câmera, de cabelo vermelho cacheado"><span class="tag">Arrume-se comigo</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Arrume-se comigo… Mila Kadosh</h3><p>O clássico GRWM: preparação e conversa com a câmera do início ao fim.</p><span class="plat">Instagram + YouTube Shorts</span></div>
+    </a>
+    <a class="vcard" href="https://www.instagram.com/reel/DdDX-TIPw7A/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/11.webp" alt="Mila na academia, de camiseta rosa, gravando o vlog de treino"><span class="tag">Vlog · academia</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Vlog treinando na academia antes do meu primeiro show</h3><p>Treino com meta e prazo: a série que faz o público voltar.</p><span class="plat">Instagram + YouTube</span></div>
+    </a>
+  </div>
+</section>
+
+
+</main>
+
+<div class="band"><main class="wrap">
+<section id="beleza">
+  <div class="sec-head">
+    <p class="kicker">Nicho 1</p>
+    <h2>Beleza &amp; cabelo</h2>
+    <p class="sec-sub">Beleza com conversa: o formato que a audiência salva, compartilha e assiste até o fim.</p>
+  </div>
+  <div class="grid two">
+    <a class="vcard" href="https://www.instagram.com/reel/Dg9DdBGTp4T/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/12.webp" alt="Mila apresentando o óleo Elseve antes de dançar e cantar"><span class="tag red">L'Oréal Paris · #Recebido</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Preparada para o verão e para o meu grande show: muita dança e zero frizz</h3><p>Produto encaixado na preparação pra dançar e cantar — benefício mostrado, não só falado.</p><span class="plat">Instagram · @milakadosh_music</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=x6O9d8lKuXU" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/13.webp" alt="Capa do tutorial de maquiagem da Mila"><span class="tag">Maquia e fala</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Tutorial de maquiagem: maquia e fala, conversa entre amigas</h3><p>Tutorial completo com bate-papo — quem veio pela make fica pela conversa.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=4AjtVtRuI1o" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/14.webp" alt="Capa do vídeo maquia e fala com as primas"><span class="tag">Maquia e fala</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Maquia e fala: tutorial com as primas</h3><p>Beleza em clima de família: natural, leve e fácil de se identificar.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.instagram.com/reel/Dg7psiwvJzf/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/15.webp" alt="Frasco do Óleo Extraordinário Elseve na mão da Mila"><span class="tag">Ritual de cabelo</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Meu ritual de verão pra cabelo leve, brilhante e sem frizz</h3><p>Ritual completo em formato vertical, pronto pro feed.</p><span class="plat">Instagram · @milakadosh_music</span></div>
+    </a>
+  </div>
+</section>
+</main></div>
+
+<main class="wrap">
+
+<section id="salao">
+  <div class="sec-head">
+    <p class="kicker">Nicho 2</p>
+    <h2>Salão de beleza</h2>
+    <p class="sec-sub">Mudança de visual no salão: cabelo, unha e o antes e depois que faz a audiência parar pra ver o resultado.</p>
+  </div>
+  <div class="grid two">
+    <a class="vcard" href="https://www.youtube.com/shorts/kdkrf7i2BNY" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/16.webp" alt="Mila de cabelo ruivo sorrindo no salão, ao lado da mãe"><span class="tag">Cabelo · antes e depois</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Antes e depois do cabelo que eu e minha mãe fizemos no salão</h3><p>Transformação de cabelo mostrada do começo ao resultado.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/shorts/uNVVEPNLKaI" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/17.webp" alt="Capa do vídeo de dia de transformação no salão"><span class="tag">Salão · transformação</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Dia de transformação no salão</h3><p>Bastidor de salão com mudança de visual completa.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/shorts/wybhh8gPWb8" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/18.webp" alt="Capa do vídeo de antes e depois da unha"><span class="tag">Unha · antes e depois</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Olha o antes e depois dessa unha</h3><p>Unha decorada em formato antes e depois, direto ao ponto.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/shorts/zZ_VB7JzhUU" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/19.webp" alt="Capa do vídeo com o resultado da transformação no cabelo da Mila"><span class="tag">Cabelo · resultado</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Resultado da transformação no meu cabelo</h3><p>O reveal do cabelo novo, no formato que a audiência salva.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+  </div>
+</section>
+
+
+<section id="arrume">
+  <div class="sec-head">
+    <p class="kicker">Nicho 3</p>
+    <h2>Arrume-se comigo</h2>
+    <p class="sec-sub">Preparação completa conversando com a câmera — inclusive nos dias de jogo do Brasil na Copa.</p>
+  </div>
+  <div class="grid">
+    <a class="vcard" href="https://www.youtube.com/shorts/aSuoHBZUxrA" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/20.webp" alt="Mila de cabelo vermelho se arrumando para ver o jogo Brasil x Japão"><span class="tag">Copa · jogo do Brasil</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Arrume-se comigo para ver o jogo do Brasil x Japão</h3><p>Look e preparação em clima de Copa do Mundo.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/shorts/yD6Uoh_s9rg" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/21.webp" alt="Capa do arrume-se comigo para o jogo Brasil x Noruega"><span class="tag">Copa · futebol</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Brasil x Noruega: arrume-se comigo</h3><p>Série de preparação para o jogo, parte 1.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/shorts/ovlNwX9oYBg" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/22.webp" alt="Capa do arrume-se comigo para o jogo do Brasil"><span class="tag">Copa · jogo do Brasil</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Arrume-se comigo #jogodobrasil</h3><p>Preparação rápida e animada pro dia de jogo.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.instagram.com/reel/DdbjWNDPUL1/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/23.webp" alt="Mila sorrindo, de cabelo rosa cacheado"><span class="tag">Arrume-se comigo</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Arrume-se comigo… Mila Kadosh</h3><p>O clássico GRWM: preparação e conversa do início ao fim.</p><span class="plat">Instagram + YouTube Shorts</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=wCb8q4HEaPA" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/24.webp" alt="Capa do vlog arrume-se comigo para um aniversário"><span class="tag">Arrume-se comigo · vlog</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Arrume-se comigo: vlog indo em um aniversário</h3><p>Preparação para sair, do começo ao look final.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=M5jPCdeEiKI" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/25.webp" alt="Capa do arrume-se comigo para ir ao mercado"><span class="tag">Arrume-se comigo · rotina</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Arrume-se comigo para ir ao mercado</h3><p>Morando sozinha: preparação do dia a dia, sem produção forçada.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="casa">
+  <div class="sec-head">
+    <p class="kicker">Nicho 4</p>
+    <h2>Casa &amp; comprinhas</h2>
+    <p class="sec-sub">O que eu compro pra casa, testo na frente da câmera e conto o que achei — do carrinho ao uso no dia a dia.</p>
+  </div>
+  <div class="grid two">
+    <a class="vcard" href="https://www.youtube.com/shorts/65POP0JAGOw" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/26.webp" alt="Mila de cabelo cobre cacheado mostrando comprinhas pra casa"><span class="tag">Comprinhas pra casa</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Comprinhas pra casa — parte 04</h3><p>Série de comprinhas pra casa que a audiência acompanha parte a parte.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/shorts/AgzXjfnvlGo" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/27.webp" alt="Capa do vídeo de comprinhas de dona de casa"><span class="tag">Casa · comprinhas</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Comprinhas de dona de casa — parte 01</h3><p>Itens de casa mostrados por quem usa de verdade.</p><span class="plat">YouTube Shorts · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=Ag9uZ11VCK4" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/28.webp" alt="Capa do vídeo de comprinhas da Mila"><span class="tag">Comprinhas</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Comprinhas no TikTok Shopping e Shopee</h3><p>Haul completo com primeira impressão de cada item.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=hvZecTUE6m0" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/29.webp" alt="Capa do vídeo usando as comprinhas novas"><span class="tag">Testando produto</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Usando as comprinhas novas</h3><p>A continuação que toda marca quer: o produto em uso, depois da compra.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="humor">
+  <div class="sec-head">
+    <p class="kicker">Nicho 5</p>
+    <h2>Humor leve</h2>
+    <p class="sec-sub">Trend e humor de identificação, sempre com a minha personalidade.</p>
+  </div>
+  <div class="grid two">
+    <a class="vcard" href="https://www.instagram.com/reel/DdcOyRezxHo/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/30.webp" alt="Mila de cabelo vermelho e casaco felpudo entrando na trend"><span class="tag">Trend</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Entrei na trend #bailedovj</h3><p>Trend do momento com a minha leitura de cantora independente.</p><span class="plat">Instagram · @milakadosh_music</span></div>
+    </a>
+    <a class="vcard" href="https://www.instagram.com/reel/DdcXdqlPU_n/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/31.webp" alt="Mila fazendo careta engraçada para a câmera"><span class="tag">Humor</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Quem mais? kkkk</h3><p>Humor de identificação: a piada que a audiência marca as amigas.</p><span class="plat">Instagram · @milakadosh_music</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="rotina">
+  <div class="sec-head">
+    <p class="kicker">Nicho 6</p>
+    <h2>Rotina &amp; vlog</h2>
+    <p class="sec-sub">Casa, home office, academia e histórias completas — onde a marca vira parte da jornada.</p>
+  </div>
+  <div class="grid">
+    <a class="vcard" href="https://www.instagram.com/reel/DdDX-TIPw7A/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/32.webp" alt="Mila gravando o vlog de treino na academia"><span class="tag">Academia &amp; rotina</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Vlog treinando na academia antes do meu primeiro show</h3><p>Treino com meta e prazo, em formato vertical.</p><span class="plat">Instagram + YouTube</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=K8uleYOAvjY" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/33.webp" alt="Capa do vlog da mudança de Florianópolis para São Paulo"><span class="tag">Mudança &amp; viagem</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Vlog: indo embora de Florianópolis para morar em São Paulo</h3><p>Mudança de cidade contada de dentro — vlog de verdade.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=zPpAAjVUC4Y" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/34.webp" alt="Capa do vlog realizando um sonho"><span class="tag">Sonho &amp; viagem</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Vlog realizando um sonho</h3><p>Storytelling emocional: o sonho e a realização.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=rc01tL-9jE0" target="_blank" rel="noopener">
+      <div class="thumb"><img src="/img/35.webp" alt="Capa do vlog de rotina e home office da Mila"><span class="tag">Rotina · home office</span><span class="play">▶</span></div>
+      <div class="vbody"><h3>Rotina de dona de casa, finalizando o cabelo e trabalhando home office</h3><p>Cabelo, casa e trabalho no mesmo dia — rotina de quem faz tudo sozinha.</p><span class="plat">YouTube · @Milakadosh</span></div>
+    </a>
+  </div>
+</section>
+
+
+<section id="pacotes">
+  <div class="sec-head">
+    <p class="kicker">Pacotes</p>
+    <h2>Quanto custa gravar comigo</h2>
+    <p class="sec-sub">Valores de partida, pra você já chegar com uma ideia — a proposta final a gente combina no direct.</p>
+  </div>
+  <div class="packs">
+    <div class="pack"><b>1 vídeo UGC</b><p class="price"><small>a partir de</small>R$ 250</p><span>Um vídeo no formato que combina com o seu produto.</span></div>
+    <div class="pack hot"><b>Pacote 3 vídeos</b><p class="price"><small>a partir de</small>R$ 600</p><span>Três vídeos pra testar formatos e ganchos diferentes.</span></div>
+    <div class="pack"><b>Pacote 5 vídeos</b><p class="price"><small>a partir de</small>R$ 900</p><span>Cinco vídeos pra campanha ou calendário do mês.</span></div>
+    <div class="pack"><b>Foto + vídeo</b><p class="price"><small>a partir de</small>R$ 350</p><span>Um vídeo UGC e fotos do produto ou do look.</span></div>
+  </div>
+  <p class="packs-note">Uso orgânico incluído. Uso em anúncio pago e prazo de entrega são combinados na proposta.</p>
+</section>
+
+<section id="sobre">
+  <div class="about">
+    <img src="/img/36.webp" alt="Retrato da Mila Kadosh: cabelo vermelho, maquiagem marcante e casaco felpudo">
+    <div>
+      <p class="kicker">Sobre mim</p>
+      <h2>Creator de dia, <span class="serif">cantora</span> sempre</h2>
+      <p>Sou a <b>Mila Kadosh</b>, cantora pop rock de São Paulo, autora do trabalho <b>Amor &amp; Ódio</b>. Construí minha audiência mostrando a vida real: o cabelo, a casa, o treino, as comprinhas e os bastidores de quem faz tudo sozinha.</p>
+      <p>É essa proximidade que levo pras marcas: <b>produto dentro da minha rotina, falado do meu jeito</b>, sem cara de anúncio. Se o seu produto cabe no meu dia, ele cabe no meu vídeo.</p>
+      <p>Quer conhecer a cantora também? <a href="https://www.youtube.com/watch?v=kbyyDrjVk7s" target="_blank" rel="noopener"><b>Halloween — videoclipe oficial</b></a> e <a href="https://www.youtube.com/watch?v=egL3U5IKrQs" target="_blank" rel="noopener"><b>Tentando Te Esquecer — live session</b></a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <p class="kicker">Vamos gravar?</p>
+  <h2>Me conta do seu produto</h2>
+  <p>Me chama no Instagram que eu respondo com ideia de formato, roteiro e prazo — sem enrolação.</p>
+  <div class="cta-row">
+    <a class="btn btn-red" href="https://www.instagram.com/milakadosh_music/" target="_blank" rel="noopener">@milakadosh_music</a>
+    <a class="btn btn-line" href="https://milakadosh.online" target="_blank" rel="noopener">milakadosh.online</a>
+  </div>
+</section>
+
+<footer>
+  <span>Mila Kadosh · Creator UGC e cantora pop rock · São Paulo, Brasil</span>
+  <span><a href="https://www.instagram.com/milakadosh_music/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@Milakadosh" target="_blank" rel="noopener">YouTube</a> · <a href="https://milakadosh.online" target="_blank" rel="noopener">Site oficial</a></span>
+</footer>
+
+</main>
+</body>
+</html>
